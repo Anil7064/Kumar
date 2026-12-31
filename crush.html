@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Love Quest</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center;background:#1b1036;color:#fff;font:18px/1.6 'Trebuchet MS',sans-serif}
+h1{margin:0;color:#ff7ab8}
+button{font:bold 1.05rem 'Trebuchet MS',sans-serif;border:0;border-bottom:5px solid #0006;border-radius:14px;padding:14px 22px;margin:6px;cursor:pointer;background:#5ef2d0;color:#10233a}
+#grid{display:grid;grid-template-columns:repeat(3,80px);justify-content:center}
+#grid button{height:80px;font-size:2rem;padding:0}
+progress{width:240px;height:22px;accent-color:#ff7ab8}
+</style>
+</head>
+<body>
+<h1 id="hi">Love Quest</h1>
+<p id="t"></p>
+<div id="a"></div>
+<p>Made just for you, by Kumar 💗</p>
+<script>
+var $=function(i){return document.getElementById(i)},n=location.hash.slice(1).replace(/-/g,' ');
+function btn(x,f,p){var b=document.createElement('button');b.textContent=x;b.onclick=function(){f(b)};(p||$('a')).appendChild(b);return b}
+function screen(t){$('t').textContent=t;$('a').textContent=''}
+function grid(){var g=document.createElement('div');g.id='grid';$('a').appendChild(g);return g}
+function next(t,f){screen(t);btn('Next level',f)}
+function one(){screen('Level 1: find the box hiding my heart.');var g=grid(),w=Math.floor(Math.random()*9),done=false;
+for(var i=0;i<9;i++)(function(i){btn('🎁',function(b){if(done)return;if(i===w){done=true;b.textContent='💖';setTimeout(function(){next('Found it! You’re good at finding hearts.',two)},700)}else b.textContent='🌸'},g)})(i)}
+function two(){screen('Level 2: match all the pairs.');var g=grid(),c=['🌹','🌹','🍫','🍫','🧸','🧸'].sort(function(){return Math.random()-.5}),first=null,lock=false,m=0;
+c.forEach(function(s){btn('❔',function(b){if(lock||b.textContent!=='❔')return;b.textContent=s;if(!first){first=b;return}
+if(first.textContent===s){first=null;if(++m===3)setTimeout(function(){next('Perfect match. Just saying 😉',three)},600)}else{lock=true;setTimeout(function(){first.textContent=b.textContent='❔';first=null;lock=false},800)}},g)})}
+function three(){screen('Level 3: tap fast to fill the love meter.');var p=document.createElement('progress');p.max=25;p.value=0;$('a').appendChild(p);$('a').appendChild(document.createElement('br'));
+btn('Tap 💗',function(){if(++p.value>=25)ask()})}
+function ask(){screen('Quest complete! I like you, '+(n||'and I wanted you to know')+'. Would you like to get coffee with me?');
+btn('Yes ☕',function(){screen('Yay! Screenshot this and send it to me 💖')});
+btn('Just friends',function(){screen('That’s completely okay. Thank you for playing, and I’m glad you’re in my life.')})}
+if(n)$('hi').textContent=n+'’s Love Quest';
+addEventListener('hashchange',function(){location.reload()});
+screen('Three levels. One secret at the end.');btn('Play',one);
+</script>
+</body>
+</html>
