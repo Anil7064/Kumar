@@ -29,7 +29,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 <p>Wished with love, just for you, by Kumar Anil 💗</p>
 <script>
 var $=function(i){return document.getElementById(i)};
-function greet(){var n=location.hash.slice(1).replace(/-/g,' ');$('hi').textContent='Happy New Year, '+(n||'lovely')}
+function greet(){var n=location.hash.slice(1).replace(/-/g,' ');$('hi').textContent='Happy New Year, '+(n||'')}
 greet();addEventListener('hashchange',greet);
 var t=new Date(2027,0,1);
 function tick(){var s=Math.ceil((t-Date.now())/1000);if(s<=0){$('clock').textContent='2027 is here! 🎉';return}
