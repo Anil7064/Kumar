@@ -1,42 +1,291 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Love Quest</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special New Year Surprise ❤️</title>
+
 <style>
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center;background:#1b1036;color:#fff;font:18px/1.6 'Trebuchet MS',sans-serif}
-h1{margin:0;color:#ff7ab8}
-button{font:bold 1.05rem 'Trebuchet MS',sans-serif;border:0;border-bottom:5px solid #0006;border-radius:14px;padding:14px 22px;margin:6px;cursor:pointer;background:#5ef2d0;color:#10233a}
-#grid{display:grid;grid-template-columns:repeat(3,80px);justify-content:center}
-#grid button{height:80px;font-size:2rem;padding:0}
-progress{width:240px;height:22px;accent-color:#ff7ab8}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#170d2d,#421c45,#180f2c);
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 550px;
+  margin: auto;
+  padding: 35px 0;
+}
+
+.creator {
+  display: inline-block;
+  border: 1px solid #ff9acb;
+  padding: 10px 20px;
+  border-radius: 30px;
+  color: #ffb5d7;
+  margin-bottom: 35px;
+  font-size: 13px;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  to { transform: scale(1.2); }
+}
+
+h1 {
+  font-size: 48px;
+  color: #ff9bcf;
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: #e8d6eb;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #ffffff12;
+  border: 1px solid #ffffff25;
+  border-radius: 22px;
+  padding: 25px 18px;
+  margin: 22px 0;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px #0003;
+}
+
+h2 {
+  color: #ffc1dd;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+button {
+  background: linear-gradient(120deg,#ff62a8,#a66bff);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 22px;
+  margin: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+.result {
+  color: #ffe2a9;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-top: 18px;
+  min-height: 45px;
+}
+
+input {
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  width: 85%;
+  max-width: 300px;
+  font-size: 15px;
+  margin: 10px;
+}
+
+footer {
+  padding: 30px 10px;
+  color: #c8a9d3;
+  font-size: 13px;
+}
+
+#noBtn {
+  background: #555;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  animation: fall 4s linear forwards;
+  z-index: 10;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
 </style>
 </head>
+
 <body>
-<h1 id="hi">Love Quest</h1>
-<p id="t"></p>
-<div id="a"></div>
-<p>Made just for you, by Kumar 💗</p>
+
+<div class="container">
+
+  <div class="creator">
+    ✨ A little surprise created by Anil ❤️
+  </div>
+
+  <div class="heart">💖</div>
+
+  <h1>Hey Beautiful!</h1>
+
+  <p class="subtitle">
+    Breaking News 🚨<br>
+    A very special girl has successfully survived another year
+    of being dramatic, gorgeous and slightly annoying. 😂
+  </p>
+
+  <h1>HELLO 2027 🎉</h1>
+
+  <div class="card">
+    <h2>😂 Official New Year Report</h2>
+    <p>After doing some highly scientific research...</p>
+    <div class="result">
+      Beauty: 100/10 💅<br>
+      Attitude: Unlimited 😎<br>
+      Drama: Netflix needs your story 😂<br>
+      Sweetness: Depends on your mood 🍭
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔮 Your 2027 Prediction</h2>
+    <p>Curious about your future?</p>
+    <button onclick="prediction()">Reveal My Future ✨</button>
+    <div class="result" id="future"></div>
+  </div>
+
+  <div class="card">
+    <h2>💌 A Very Important Question</h2>
+    <p>Will you promise to smile a little more in 2027?</p>
+    <button onclick="yes()">YES, Obviously ❤️</button>
+    <button id="noBtn" onclick="no()">No 😏</button>
+    <div class="result" id="answer"></div>
+  </div>
+
+  <div class="card">
+    <h2>😜 Choose Your New Year Gift</h2>
+    <p>What do you deserve this year?</p>
+    <button onclick="gift('Unlimited happiness 🎉')">Happiness</button>
+    <button onclick="gift('Lots of money 💰')">Money</button>
+    <button onclick="gift('A handsome person to annoy you 😎')">A Surprise</button>
+    <div class="result" id="gift"></div>
+  </div>
+
+  <div class="card">
+    <h2>❤️ One Last Message</h2>
+    <button onclick="surprise()">Open Your Special Message 🎁</button>
+    <div class="result" id="special"></div>
+  </div>
+
+  <div class="card">
+    <h2>🥂 Happy New Year!</h2>
+    <p>
+      May your 2027 be full of happiness, success,
+      beautiful memories and fewer reasons to overthink.
+      😂❤️
+    </p>
+    <button onclick="celebrate()">Let's Celebrate! 🎆</button>
+    <div class="result" id="party"></div>
+  </div>
+
+</div>
+
+<footer>
+  Made with ❤️, a little creativity and too much free time.<br>
+  © 2027 | Created by Anil 😎
+</footer>
+
 <script>
-var $=function(i){return document.getElementById(i)},n=location.hash.slice(1).replace(/-/g,' ');
-function btn(x,f,p){var b=document.createElement('button');b.textContent=x;b.onclick=function(){f(b)};(p||$('a')).appendChild(b);return b}
-function screen(t){$('t').textContent=t;$('a').textContent=''}
-function grid(){var g=document.createElement('div');g.id='grid';$('a').appendChild(g);return g}
-function next(t,f){screen(t);btn('Next level',f)}
-function one(){screen('Level 1: find the box hiding my heart.');var g=grid(),w=Math.floor(Math.random()*9),done=false;
-for(var i=0;i<9;i++)(function(i){btn('🎁',function(b){if(done)return;if(i===w){done=true;b.textContent='💖';setTimeout(function(){next('Found it! You’re good at finding hearts.',two)},700)}else b.textContent='🌸'},g)})(i)}
-function two(){screen('Level 2: match all the pairs.');var g=grid(),c=['🌹','🌹','🍫','🍫','🧸','🧸'].sort(function(){return Math.random()-.5}),first=null,lock=false,m=0;
-c.forEach(function(s){btn('❔',function(b){if(lock||b.textContent!=='❔')return;b.textContent=s;if(!first){first=b;return}
-if(first.textContent===s){first=null;if(++m===3)setTimeout(function(){next('Perfect match. Just saying 😉',three)},600)}else{lock=true;setTimeout(function(){first.textContent=b.textContent='❔';first=null;lock=false},800)}},g)})}
-function three(){screen('Level 3: tap fast to fill the love meter.');var p=document.createElement('progress');p.max=25;p.value=0;$('a').appendChild(p);$('a').appendChild(document.createElement('br'));
-btn('Tap 💗',function(){if(++p.value>=25)ask()})}
-function ask(){screen('Quest complete! I like you, '+(n||'and I wanted you to know')+'. Would you like to get coffee with me?');
-btn('Yes ☕',function(){screen('Yay! Screenshot this and send it to me 💖')});
-btn('Just friends',function(){screen('That’s completely okay. Thank you for playing, and I’m glad you’re in my life.')})}
-if(n)$('hi').textContent=n+'’s Love Quest';
-addEventListener('hashchange',function(){location.reload()});
-screen('Three levels. One secret at the end.');btn('Play',one);
+
+const predictions = [
+  "💰 Your bank balance will grow. Your shopping list will grow faster!",
+  "❤️ Someone will make you smile. Don't ask me who! 😉",
+  "✈️ A beautiful adventure is waiting for you!",
+  "😂 Your drama levels will remain at international standards!",
+  "🌟 You're going to achieve something amazing this year!",
+  "💅 Your glow-up will make your haters need sunglasses!",
+  "🥰 More happiness, more laughter and unforgettable memories!"
+];
+
+function random(arr) {
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function prediction() {
+  document.getElementById("future").innerText =
+    random(predictions);
+}
+
+function yes() {
+  document.getElementById("answer").innerText =
+    "Good girl! 😂❤️ Promise officially accepted. Screenshot this agreement!";
+  confetti();
+}
+
+function no() {
+  document.getElementById("answer").innerText =
+    "Wrong answer! Your smile is non-negotiable in 2027. 😂";
+}
+
+function gift(value) {
+  document.getElementById("gift").innerText =
+    "Congratulations! Your selected gift: " + value;
+}
+
+function surprise() {
+  document.getElementById("special").innerText =
+    "Dear Beautiful, ❤️\n\n" +
+    "I hope this year gives you a thousand reasons to smile. " +
+    "May you achieve everything you dream of, laugh until your stomach hurts, " +
+    "and stay as wonderfully crazy as you are.\n\n" +
+    "And remember, you're one of those people who make life a little more interesting. 😉\n\n" +
+    "Happy New Year 2027! 🥂❤️\n\n" +
+    "— Anil";
+  confetti();
+}
+
+function celebrate() {
+  document.getElementById("party").innerText =
+    "🎉 HAPPY NEW YEAR 2027! 🎉";
+  confetti();
+}
+
+function confetti() {
+  const emojis = ["❤️","🎉","✨","💖","🥳","🌸","🎊"];
+  for(let i=0;i<45;i++) {
+    let item = document.createElement("div");
+    item.className = "confetti";
+    item.innerText = random(emojis);
+    item.style.left = Math.random()*100+"vw";
+    item.style.animationDuration = (2+Math.random()*3)+"s";
+    item.style.fontSize = (15+Math.random()*20)+"px";
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),5000);
+  }
+}
+
 </script>
 </body>
 </html>
